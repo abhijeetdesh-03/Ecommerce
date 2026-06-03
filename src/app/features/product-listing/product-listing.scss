@@ -1,0 +1,67 @@
+.product-listing {
+    background: #fff;
+}
+
+.category-title {
+    font-size: 3rem;
+}
+
+.filter-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 2rem;
+    position: sticky;
+    top: 100px;
+
+    h4 {
+        font-size: 1.8rem;
+    }
+}
+
+.form-check {
+    font-size: 1.1rem;
+}
+
+.form-check-input {
+    margin-top: 0.35rem;
+}
+
+.form-range {
+    height: 8px;
+}
+
+.sort-select {
+    width: 240px;
+    height: 56px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.btn-outline-secondary {
+    height: 50px;
+    border-radius: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 991px) {
+
+    .filter-card {
+        position: static;
+    }
+
+    .sort-select {
+        width: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .category-title {
+        font-size: 2rem;
+    }
+
+    .sort-select {
+        width: 150px;
+    }
+}

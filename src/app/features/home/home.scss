@@ -1,0 +1,209 @@
+@use 'variables' as *;
+
+.hero-section {
+    background: #f8f9fc;
+}
+
+.main-banner {
+    background: #f5f3ff;
+    border-radius: 24px;
+    padding: 3rem;
+    overflow: hidden;
+    position: relative;
+    min-height: 500px;
+}
+
+.banner-tag {
+    color: #7c6cff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.banner-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #111827;
+}
+
+.banner-description {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    max-width: 500px;
+}
+
+.btn-primary {
+    background: #7c6cff;
+    border: none;
+    border-radius: 12px;
+
+    &:hover {
+        background: #6c5ce7;
+    }
+}
+
+.hero-image {
+    max-height: 450px;
+    position: relative;
+    z-index: 2;
+}
+
+.circle-bg {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: rgba(124, 108, 255, 0.08);
+    border-radius: 50%;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.rating-card {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #fff;
+    padding: 14px 22px;
+    border-radius: 14px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+    z-index: 10;
+}
+
+.offer-card {
+    background: #f5f5f7;
+    border-radius: 20px;
+    padding: 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex: 1;
+
+    transition: .3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+    }
+
+    h5 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    a {
+        text-decoration: none;
+        color: #7c6cff;
+        font-weight: 600;
+    }
+
+    img {
+        width: 110px;
+        height: 110px;
+        object-fit: contain;
+    }
+}
+
+.category-card {
+    position: relative;
+    height: 320px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .5s ease;
+    }
+
+    &:hover img {
+        transform: scale(1.08);
+    }
+
+    .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top,
+                rgba(0, 0, 0, 0.75) 0%,
+                rgba(0, 0, 0, 0.2) 45%,
+                rgba(0, 0, 0, 0) 100%);
+    }
+
+    .content {
+        position: absolute;
+        left: 30px;
+        bottom: 25px;
+        color: #fff;
+        z-index: 2;
+
+        h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin: 0;
+            font-size: 1.1rem;
+            opacity: .95;
+        }
+    }
+}
+
+.section-header {
+    h2 {
+        font-weight: 700;
+    }
+}
+
+@media (max-width: 768px) {
+    .category-card {
+        height: 260px;
+
+        .content {
+            left: 20px;
+            bottom: 20px;
+
+            h3 {
+                font-size: 1.6rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    .banner-title {
+        font-size: 2.4rem;
+    }
+
+    .main-banner {
+        padding: 2rem;
+        min-height: auto;
+    }
+
+    .hero-image {
+        margin-top: 2rem;
+        max-height: 350px;
+    }
+}

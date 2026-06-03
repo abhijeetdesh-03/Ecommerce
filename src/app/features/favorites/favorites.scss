@@ -1,0 +1,50 @@
+.favorites-container {
+  min-height: 70vh;
+
+  .card {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+  }
+
+  .favorite-card-wrapper {
+    transition: transform 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-5px);
+      
+      .remove-favorite-btn {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  }
+
+  .remove-favorite-btn {
+    top: 15px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+    z-index: 10;
+    transition: all 0.2s ease;
+    background: #dc3545;
+    border-color: #dc3545;
+
+    i {
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    &:hover {
+      background: #bd2130;
+      border-color: #b21f2d;
+      transform: scale(1.1);
+    }
+  }
+
+  .circle-icon {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+  }
+}

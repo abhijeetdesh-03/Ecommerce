@@ -1,0 +1,17 @@
+.main-content {
+    position: relative;
+    min-height: calc(100vh - 80px);
+    margin-top: 80px;
+
+    &.no-navbar {
+        margin-top: 0;
+        min-height: 100vh;
+    }
+}
+
+@media (max-width: 1200px) {
+    .main-content {
+        margin-top: 100px;
+        min-height: calc(100vh - 100px);
+    }
+}

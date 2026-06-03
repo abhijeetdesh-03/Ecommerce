@@ -1,0 +1,230 @@
+<div class="product-page container py-4" *ngIf="product(); else productNotFound">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-wrapper">
+        <a routerLink="/" class="text-decoration-none text-secondary">Home</a>
+        <span>&gt;</span>
+        <span class="active">{{ product()?.name }}</span>
+    </nav>
+
+    <div class="row g-4">
+
+        <!-- Product Image -->
+        <div class="col-lg-5">
+            <div class="product-image-card">
+                <img [src]="product()?.image" class="img-fluid rounded" [alt]="product()?.name">
+            </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-lg-7">
+
+            <span *ngIf="product()?.isNew" class="badge bg-dark mb-2 px-3 py-2">NEW</span>
+
+            <h2 class="product-title">
+                {{ product()?.name }}
+            </h2>
+
+            <div class="rating-row">
+                <i class="ri-star-fill text-warning me-1"></i>
+                <span>{{ product()?.rating }}</span>
+                <small class="text-secondary ms-2">({{ product()?.reviewCount }} Reviews)</small>
+            </div>
+
+            <div class="price-row">
+
+                <span class="sale-price fw-bold fs-2 text-primary">
+                    ${{ product()?.salePrice }}
+                </span>
+
+                <span *ngIf="product()?.originalPrice" class="old-price text-decoration-line-through text-secondary ms-2">
+                    ${{ product()?.originalPrice }}
+                </span>
+
+                <span *ngIf="product()?.discount" class="discount text-danger fw-semibold ms-2">
+                    {{ product()?.discount }}% Off
+                </span>
+
+            </div>
+
+            <p class="description mt-3">
+                Experience the premium quality and exceptional design of our LUXE series. This product delivers industry-leading performance, comfort, and durability built for all your daily lifestyle needs.
+            </p>
+
+            <!-- Color -->
+            <div class="mb-4">
+
+                <h6>Color: Standard</h6>
+
+                <div class="color-options">
+
+                    <span class="color active"></span>
+                    <span class="color gray"></span>
+                    <span class="color blue"></span>
+
+                </div>
+            </div>
+
+            <div class="stock d-flex align-items-center gap-2 mb-4 text-success">
+                <i class="ri-checkbox-circle-fill"></i>
+                In Stock
+            </div>
+
+            <!-- Quantity -->
+            <div class="qty-section mb-4">
+
+                <label class="form-label fs-7 fw-semibold text-secondary">Quantity</label>
+
+                <div class="quantity-box d-flex align-items-center">
+
+                    <button class="btn border-0 py-1 px-3 bg-light" (click)="decreaseQty()">-</button>
+
+                    <span class="px-3 fw-medium">{{ quantity }}</span>
+
+                    <button class="btn border-0 py-1 px-3 bg-light" (click)="increaseQty()">+</button>
+
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="action-buttons d-flex gap-3">
+
+                <button class="btn add-cart-btn py-3 px-4 fw-semibold text-white bg-dark border-0 rounded-3 w-50" (click)="addToCart()">
+                    Add to Cart
+                </button>
+
+                <button class="btn buy-btn py-3 px-4 fw-semibold border rounded-3 w-50" (click)="buyNow()">
+                    Buy Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Features -->
+    <div class="features-wrapper my-5">
+
+        <div class="feature">
+            <i class="ri-truck-line"></i>
+            <div>
+                <h6>Free Delivery</h6>
+                <p>On orders over $200</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <i class="ri-arrow-go-back-line"></i>
+            <div>
+                <h6>30-Day Returns</h6>
+                <p>No questions asked</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <i class="ri-shield-check-line"></i>
+            <div>
+                <h6>2 Year Warranty</h6>
+                <p>Official warranty</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs custom-tabs border-bottom mb-4">
+
+        <li class="nav-item">
+            <a class="nav-link" [class.active]="activeTab === 'desc'" (click)="activeTab = 'desc'" style="cursor: pointer;">Description</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" [class.active]="activeTab === 'specs'" (click)="activeTab = 'specs'" style="cursor: pointer;">Specifications</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" [class.active]="activeTab === 'reviews'" (click)="activeTab = 'reviews'" style="cursor: pointer;">Reviews ({{ product()?.reviewCount }})</a>
+        </li>
+
+    </ul>
+
+    <div class="tab-content-wrapper pb-5">
+        <div *ngIf="activeTab === 'desc'">
+            <p>This premium device is crafted with luxury finishes and cutting-edge components. Combining long battery life, rich acoustical engineering, and ergonomic styling, it delivers comfort and satisfaction for all your daily needs.</p>
+        </div>
+        <div *ngIf="activeTab === 'specs'">
+            <table class="table table-striped table-bordered mt-3">
+                <tbody>
+                    <tr>
+                        <th scope="row" class="w-25">Brand</th>
+                        <td>LUXE Elite</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Model</th>
+                        <td>LX-{{ product()?.id }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Rating</th>
+                        <td>{{ product()?.rating }} / 5.0</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Warranty</th>
+                        <td>2 Years International</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div *ngIf="activeTab === 'reviews'">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <h3 class="display-5 fw-bold mb-0">{{ product()?.rating }}</h3>
+                <div>
+                    <div class="rating-row mb-0">
+                        <i class="ri-star-fill text-warning"></i>
+                        <i class="ri-star-fill text-warning"></i>
+                        <i class="ri-star-fill text-warning"></i>
+                        <i class="ri-star-fill text-warning"></i>
+                        <i class="ri-star-half-fill text-warning"></i>
+                    </div>
+                    <span class="text-secondary fs-7">Based on {{ product()?.reviewCount }} reviews</span>
+                </div>
+            </div>
+            <hr>
+            <div class="py-2">
+                <div class="d-flex justify-content-between mb-1">
+                    <h6 class="fw-bold">Excellent Product</h6>
+                    <span class="text-secondary fs-7">Verified Buyer</span>
+                </div>
+                <div class="rating-row mb-2">
+                    <i class="ri-star-fill text-warning"></i><i class="ri-star-fill text-warning"></i><i class="ri-star-fill text-warning"></i><i class="ri-star-fill text-warning"></i><i class="ri-star-fill text-warning"></i>
+                </div>
+                <p class="text-secondary fs-7">Absolutely love this purchase. It fits perfectly into my workspace and the design is stunning.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    <h5 class="related-title fw-bold mb-4">
+        You may also like
+    </h5>
+
+    <div class="row g-4">
+        <div class="col-lg-3 col-md-6" *ngFor="let relProduct of relatedProducts">
+            <app-product-card [product]="relProduct"></app-product-card>
+        </div>
+    </div>
+
+</div>
+
+<!-- Product Not Found Template -->
+<ng-template #productNotFound>
+    <div class="container text-center py-5">
+        <i class="ri-error-warning-line text-muted display-1 mb-4"></i>
+        <h3 class="fw-bold mb-2">Product Not Found</h3>
+        <p class="text-secondary mb-4">We couldn't find the product you're looking for.</p>
+        <a routerLink="/" class="btn btn-primary px-5 py-3 fw-medium rounded-pill">
+            Back to Home
+        </a>
+    </div>
+</ng-template>

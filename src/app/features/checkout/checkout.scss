@@ -1,0 +1,206 @@
+// Checkout page styles
+.checkout-page {
+    &.container {
+        max-width: 960px;
+    }
+}
+
+// Stepper Styling
+.checkout-stepper {
+    .step-item {
+        display: flex;
+        align-items: center;
+        
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            
+            &.active {
+                background: #5f60f6;
+                color: #ffffff;
+            }
+        }
+        
+        .step-label {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+        
+        &.active {
+            .step-label {
+                color: #5f60f6;
+                font-weight: 600;
+            }
+        }
+    }
+    
+    .step-line {
+        height: 2px;
+        background: #e2e8f0;
+        width: 48px;
+        flex-shrink: 0;
+        margin: 0 8px;
+    }
+}
+
+// Premium Card Styling
+.checkout-card {
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.015), 0 8px 10px -6px rgba(0, 0, 0, 0.015);
+    transition: all 0.2s ease;
+}
+
+// Shipping Address Box
+.address-box {
+    border: 1.5px solid #e2e8f0;
+    transition: all 0.2s ease;
+    background: #ffffff;
+    
+    &:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    }
+    
+    .address-text {
+        font-size: 0.825rem;
+        color: #64748b;
+        line-height: 1.6;
+    }
+    
+    i {
+        font-size: 1.25rem;
+        color: #94a3b8;
+    }
+}
+
+// Shipping Option Selectors
+.shipping-option {
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    transition: all 0.2s ease;
+    user-select: none;
+    
+    &:hover {
+        border-color: #cbd5e1;
+        background: #fafafd;
+    }
+    
+    &.active-option {
+        border-color: #5f60f6;
+        background: #f7f6ff;
+        
+        .custom-radio {
+            border-color: #5f60f6;
+            background-color: #5f60f6;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='%23fff' d='M7 10.23L4.77 8l-1.4 1.4L7 13.06l6.63-6.63L12.23 5z'/%3e%3c/svg%3e");
+        }
+    }
+}
+
+// Custom Radio Button
+.custom-radio {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0;
+    border: 1.5px solid #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:focus {
+        box-shadow: 0 0 0 0.25rem rgba(95, 96, 246, 0.15);
+        border-color: #5f60f6;
+    }
+}
+
+// Summary Component elements
+.product-item-box {
+    border: 1.5px solid #f1f5f9;
+    background: #fafbfc;
+    
+    .product-img-wrapper {
+        width: 60px;
+        height: 60px;
+        flex-shrink: 0;
+        background: #ffffff;
+        border: 1.5px solid #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        
+        img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+    }
+    
+    .product-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #0f172a;
+    }
+    
+    .product-price {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+}
+
+// Utility styling overrides
+.text-secondary-custom {
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.divider-line {
+    border-top: 1.5px solid #f1f5f9;
+    opacity: 1;
+}
+
+.text-primary-custom {
+    color: #5f60f6;
+}
+
+// Submit button styling
+.place-order-btn {
+    background: #5f60f6;
+    border: none;
+    padding: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(95, 96, 246, 0.2);
+    
+    &:hover {
+        background: #4f46e5;
+        box-shadow: 0 6px 20px rgba(95, 96, 246, 0.3);
+        transform: translateY(-1px);
+    }
+    
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.back-shopping-link {
+    transition: all 0.2s ease;
+    
+    &:hover {
+        color: #0f172a !important;
+    }
+}

@@ -1,0 +1,95 @@
+<section class="product-listing py-5">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="mb-5">
+            <h1 class="fw-bold category-title">
+                {{ categoryTitle() }}
+            </h1>
+
+            <p class="text-secondary fs-4 mb-0">
+                {{ filteredProducts().length }} {{ filteredProducts().length === 1 ? 'product' : 'products' }} found
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+
+                <div class="filter-card">
+
+                    <h4 class="fw-bold mb-4" *ngIf="categorySubcategories().length > 0">
+                        Subcategory
+                    </h4>
+
+                    <div class="form-check mb-3" *ngFor="let sub of categorySubcategories()">
+                        <input class="form-check-input" type="checkbox" [id]="'sub-' + sub" (change)="toggleSubcategory(sub)" [checked]="selectedSubcategories().includes(sub)">
+                        <label class="form-check-label" [for]="'sub-' + sub">
+                            {{ sub }}
+                        </label>
+                    </div>
+
+                    <h4 class="fw-bold mb-4" [class.mt-5]="categorySubcategories().length > 0">
+                        Price Range
+                    </h4>
+
+                    <input type="range" class="form-range mb-3" min="0" max="1000" [value]="priceLimit()" (input)="onPriceChange($event)">
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <span>$0</span>
+                        <span>${{ priceLimit() }}</span>
+                    </div>
+
+                    <button class="btn btn-outline-secondary w-100" (click)="resetFilters()">
+                        Reset Filters
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Products -->
+            <div class="col-lg-9">
+
+                <!-- Top Bar -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <p class="text-secondary mb-0 fs-5">
+                        Showing {{ filteredProducts().length }} results
+                    </p>
+
+                    <select class="form-select sort-select" [value]="sortBy()" (change)="onSortChange($event)">
+                        <option>Featured</option>
+                        <option>Price Low to High</option>
+                        <option>Price High to Low</option>
+                        <option>Newest</option>
+                    </select>
+
+                </div>
+
+                <!-- Products Grid -->
+                <div class="row g-4">
+
+                    <div class="col-xl-4 col-lg-6" *ngFor="let product of filteredProducts()">
+
+                        <app-product-card [product]="product">
+                        </app-product-card>
+
+                    </div>
+
+                </div>
+
+                <!-- Empty State -->
+                <div class="text-center py-5" *ngIf="filteredProducts().length === 0">
+                    <i class="ri-search-line display-1 text-muted mb-4"></i>
+                    <h3 class="fw-bold mb-2">No Products Found</h3>
+                    <p class="text-secondary">Try adjusting your filters or search terms.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

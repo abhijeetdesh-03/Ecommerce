@@ -1,0 +1,248 @@
+<div class="auth-wrapper">
+    <div class="container py-4">
+        
+        <!-- Back to Store Link -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <a routerLink="/" class="text-decoration-none text-secondary d-inline-flex align-items-center gap-2 fw-medium">
+                    <i class="ri-arrow-left-line"></i> Back to Store
+                </a>
+            </div>
+        </div>
+
+        <div class="row align-items-center min-vh-100">
+
+            <!-- Left Section -->
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="left-content">
+
+                    <h1>
+                        Welcome to
+                        <span>LUXE</span>
+                    </h1>
+
+                    <p class="subtitle">
+                        Discover thousands of products at the best prices.
+                    </p>
+
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <i class="ri-truck-line"></i>
+                        </div>
+
+                        <div>
+                            <h5>Fast Delivery</h5>
+                            <p>Get your orders delivered within 24-48 hours</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <i class="ri-shield-line"></i>
+                        </div>
+
+                        <div>
+                            <h5>Secure Payments</h5>
+                            <p>100% secure and encrypted transactions</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="icon-box">
+                            <i class="ri-arrow-go-back-line"></i>
+                        </div>
+
+                        <div>
+                            <h5>Easy Returns</h5>
+                            <p>Hassle-free returns within 30 days</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right Section (Form Card) -->
+            <div class="col-lg-6 col-12">
+                <div class="auth-card">
+
+                    <!-- Tabs -->
+                    <div class="auth-tabs">
+                        <button class="tab-btn" [class.active]="activeTab === 'login'" (click)="setTab('login')">
+                            Login
+                        </button>
+
+                        <button class="tab-btn" [class.active]="activeTab === 'signup'" (click)="setTab('signup')">
+                            Sign Up
+                        </button>
+                    </div>
+
+                    <!-- Success & Error Messages -->
+                    <div *ngIf="errorMessage()" class="alert alert-danger py-2 px-3 mb-3 fs-7 d-flex align-items-center gap-2 border-0 rounded-3">
+                        <i class="ri-error-warning-line"></i>
+                        <span>{{ errorMessage() }}</span>
+                    </div>
+
+                    <div *ngIf="successMessage()" class="alert alert-success py-2 px-3 mb-3 fs-7 d-flex align-items-center gap-2 border-0 rounded-3">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>{{ successMessage() }}</span>
+                    </div>
+
+                    <!-- LOGIN -->
+                    <form *ngIf="activeTab === 'login'" (ngSubmit)="onLogin()">
+
+                        <div class="mb-3">
+                            <label class="form-label fs-7 fw-medium text-secondary">Email Address</label>
+
+                            <div class="input-group custom-input">
+                                <span class="input-group-text border-end-0 bg-transparent">
+                                    <i class="ri-mail-line text-secondary"></i>
+                                </span>
+
+                                <input type="email" class="form-control border-start-0 ps-0 shadow-none" placeholder="you@example.com" name="loginEmail" [(ngModel)]="loginEmail" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fs-7 fw-medium text-secondary">Password</label>
+
+                            <div class="input-group custom-input">
+                                <span class="input-group-text border-end-0 bg-transparent">
+                                    <i class="ri-lock-line text-secondary"></i>
+                                </span>
+
+                                <input [type]="showPassword ? 'text' : 'password'" class="form-control border-start-0 border-end-0 ps-0 shadow-none" placeholder="********" name="loginPassword" [(ngModel)]="loginPassword" required>
+
+                                <span class="input-group-text border-start-0 bg-transparent cursor-pointer" (click)="togglePasswordVisibility()" style="cursor: pointer;">
+                                    <i [class]="showPassword ? 'ri-eye-off-line' : 'ri-eye-line'"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4 fs-7">
+
+                            <div class="form-check">
+                                <input class="form-check-input shadow-none" type="checkbox" id="rememberMe">
+                                <label class="form-check-label text-secondary" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+
+                            <a href="#" class="text-decoration-none text-dark fw-medium" (click)="$event.preventDefault()">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary auth-btn w-100 py-3 fw-semibold">
+                            Login
+                        </button>
+
+                    </form>
+
+                    <!-- SIGNUP -->
+                    <form *ngIf="activeTab === 'signup'" (ngSubmit)="onSignup()">
+
+                        <div class="mb-3">
+                            <label class="form-label fs-7 fw-medium text-secondary">Full Name</label>
+
+                            <div class="input-group custom-input">
+                                <span class="input-group-text border-end-0 bg-transparent">
+                                    <i class="ri-user-line text-secondary"></i>
+                                </span>
+
+                                <input type="text" class="form-control border-start-0 ps-0 shadow-none" placeholder="John Doe" name="signupName" [(ngModel)]="signupName" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fs-7 fw-medium text-secondary">Email Address</label>
+
+                            <div class="input-group custom-input">
+                                <span class="input-group-text border-end-0 bg-transparent">
+                                    <i class="ri-mail-line text-secondary"></i>
+                                </span>
+
+                                <input type="email" class="form-control border-start-0 ps-0 shadow-none" placeholder="you@example.com" name="signupEmail" [(ngModel)]="signupEmail" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fs-7 fw-medium text-secondary">Phone Number</label>
+
+                            <div class="input-group custom-input">
+                                <span class="input-group-text border-end-0 bg-transparent">
+                                    <i class="ri-phone-line text-secondary"></i>
+                                </span>
+
+                                <input type="text" class="form-control border-start-0 ps-0 shadow-none" placeholder="9876543210" name="signupPhone" [(ngModel)]="signupPhone" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fs-7 fw-medium text-secondary">Password</label>
+
+                            <div class="input-group custom-input">
+                                <span class="input-group-text border-end-0 bg-transparent">
+                                    <i class="ri-lock-line text-secondary"></i>
+                                </span>
+
+                                <input [type]="showPassword ? 'text' : 'password'" class="form-control border-start-0 border-end-0 ps-0 shadow-none" placeholder="********" name="signupPassword" [(ngModel)]="signupPassword" required>
+
+                                <span class="input-group-text border-start-0 bg-transparent cursor-pointer" (click)="togglePasswordVisibility()" style="cursor: pointer;">
+                                    <i [class]="showPassword ? 'ri-eye-off-line' : 'ri-eye-line'"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fs-7 fw-medium text-secondary">Confirm Password</label>
+
+                            <div class="input-group custom-input">
+                                <span class="input-group-text border-end-0 bg-transparent">
+                                    <i class="ri-lock-line text-secondary"></i>
+                                </span>
+
+                                <input type="password" class="form-control border-start-0 ps-0 shadow-none" placeholder="********" name="signupConfirmPassword" [(ngModel)]="signupConfirmPassword" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary auth-btn w-100 py-3 fw-semibold">
+                            Create Account
+                        </button>
+
+                    </form>
+
+                    <div class="divider">
+                        <span>Or continue with</span>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-4">
+                            <button class="btn social-btn w-100" (click)="onLogin()">
+                                <i class="ri-google-fill text-danger"></i>
+                                Google
+                            </button>
+                        </div>
+
+                        <div class="col-4">
+                            <button class="btn social-btn w-100" (click)="onLogin()">
+                                <i class="ri-facebook-fill text-primary"></i>
+                                Facebook
+                            </button>
+                        </div>
+
+                        <div class="col-4">
+                            <button class="btn social-btn w-100" (click)="onLogin()">
+                                <i class="ri-apple-fill text-dark"></i>
+                                Apple
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn guest-btn w-100 mt-3" (click)="closeModal()">
+                        Continue as Guest
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

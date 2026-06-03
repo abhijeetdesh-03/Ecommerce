@@ -1,0 +1,61 @@
+<div class="card product-card border-0 h-100 position-relative" [routerLink]="['/product', product.id]">
+
+    <!-- Product Image Container -->
+    <div class="product-image-container position-relative overflow-hidden">
+        
+        <!-- New Badge -->
+        <span *ngIf="product.isNew" class="badge bg-dark position-absolute top-0 start-0 m-3 px-3 py-2 z-2">
+            NEW
+        </span>
+
+        <!-- Discount Badge -->
+        <span *ngIf="product.discount && product.discount > 0"
+              class="badge bg-danger position-absolute top-0 end-0 m-3 px-3 py-2 z-2 discount-badge">
+            -{{ product.discount }}%
+        </span>
+
+        <!-- Favorite Option Button (Heart Icon) -->
+        <button class="btn-favorite position-absolute top-0 end-0 m-3 d-flex align-items-center justify-content-center z-3"
+                (click)="toggleFavorite($event)" 
+                [class.favorited]="isFavorite"
+                title="Add to Favorites">
+            <i [class]="isFavorite ? 'ri-heart-fill' : 'ri-heart-line'"></i>
+        </button>
+
+        <!-- Product Image -->
+        <img [src]="product.image" [alt]="product.name" class="card-img-top product-image">
+
+        <!-- Add to Cart Overlay Button -->
+        <button class="btn-add-to-cart position-absolute start-50 translate-middle-x z-3 d-flex align-items-center justify-content-center gap-2"
+                (click)="addToCart($event)"
+                title="Add to Cart">
+            <i class="ri-shopping-cart-2-line"></i>
+            <span>Add to Cart</span>
+        </button>
+    </div>
+
+    <!-- Product Content Body -->
+    <div class="card-body p-3">
+        <h6 class="card-title fw-bold mb-2 text-dark">
+            {{ product.name }}
+        </h6>
+
+        <!-- Rating Details -->
+        <div class="d-flex align-items-center mb-2 fs-7">
+            <i class="ri-star-fill text-warning me-1"></i>
+            <span class="fw-semibold text-dark">{{ product.rating }}</span>
+            <span class="text-secondary ms-1">({{ product.reviewCount }})</span>
+        </div>
+
+        <!-- Pricing Row -->
+        <div class="d-flex align-items-center gap-2 mt-1">
+            <span class="sale-price fw-bold text-dark fs-6">
+                ${{ product.salePrice }}
+            </span>
+            <span *ngIf="product.discount && product.discount > 0" class="text-decoration-line-through text-secondary fs-7 fw-normal">
+                ${{ product.originalPrice }}
+            </span>
+        </div>
+    </div>
+
+</div>

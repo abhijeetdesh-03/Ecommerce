@@ -1,0 +1,245 @@
+<section class="hero-section py-5">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- Main Banner -->
+            <div class="col-lg-9">
+
+                <div class="main-banner h-100">
+
+                    <div class="row h-100 align-items-center">
+
+                        <div class="col-lg-6">
+
+                            <span class="banner-tag">
+                                Summer Collection 2024
+                            </span>
+
+                            <h1 class="banner-title mt-3">
+                                Discover Latest <br>
+                                Trends This Season
+                            </h1>
+
+                            <p class="banner-description">
+                                Explore 20,000+ new arrivals from top brands
+                                across fashion, electronics, beauty & more.
+                            </p>
+
+                            <div class="d-flex gap-3 mt-4">
+                                <button class="btn btn-primary btn-lg px-4">
+                                    Shop Now
+                                </button>
+
+                                <button class="btn btn-light btn-lg px-4 border">
+                                    View Details
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-6 position-relative text-center">
+
+                            <div class="circle-bg"></div>
+
+                            <img src="assets/images/fashion_model.png" alt="Fashion Model" class="hero-image img-fluid">
+
+                            <div class="rating-card">
+
+                                <i class="ri-star-fill text-warning"></i>
+
+                                <span class="fw-semibold">
+                                    4.8/5
+                                </span>
+
+                                <span class="text-muted">
+                                    20k+ Reviews
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Side Cards -->
+            <div class="col-lg-3">
+
+                <div class="d-flex flex-column gap-4 h-100">
+
+                    <!-- Flash Sale -->
+                    <div class="offer-card">
+
+                        <div>
+                            <h5>Flash Sale</h5>
+                            <p>Up to 60% Off</p>
+
+                            <a href="#">
+                                Shop Now
+                                <i class="ri-arrow-right-line"></i>
+                            </a>
+                        </div>
+
+                        <img src="assets/images/headphone.png" alt="Headphones">
+                    </div>
+
+                    <!-- Smart Watch -->
+                    <div class="offer-card">
+
+                        <div>
+                            <h5>Smart Watches</h5>
+                            <p>Min. 40% Off</p>
+
+                            <a href="#">
+                                Shop Now
+                                <i class="ri-arrow-right-line"></i>
+                            </a>
+                        </div>
+
+                        <img src="assets/images/watch.png" alt="Watch">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="category-section py-5">
+    <div class="container">
+
+        <div class="section-header mb-5">
+            <h2 class="fw-bold display-6 mb-2">
+                Shop by Category
+            </h2>
+
+            <p class="text-secondary fs-5 mb-0">
+                Explore our curated collections
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="category-card" routerLink="/electronics">
+                    <img src="assets/images/electronics.png" alt="Electronics">
+
+                    <div class="overlay"></div>
+
+                    <div class="content">
+                        <h3>Electronics</h3>
+                        <p>Latest gadgets & tech</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="category-card" routerLink="/fashion">
+                    <img src="assets/images/fashion.png" alt="Fashion">
+
+                    <div class="overlay"></div>
+
+                    <div class="content">
+                        <h3>Fashion</h3>
+                        <p>Style & accessories</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="category-card" routerLink="/beauty">
+                    <img src="assets/images/beauty.png" alt="Beauty">
+
+                    <div class="overlay"></div>
+
+                    <div class="content">
+                        <h3>Beauty</h3>
+                        <p>Skincare & cosmetics</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="category-card" routerLink="/home-category">
+                    <img src="assets/images/home.png" alt="Home">
+
+                    <div class="overlay"></div>
+
+                    <div class="content">
+                        <h3>Home</h3>
+                        <p>Furniture & decor</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<div class="container best-sellor py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="fw-bold mb-1">Bestsellers</h2>
+            <p class="text-secondary mb-0">Customer favorites</p>
+        </div>
+
+        <a href="#" class="text-decoration-none text-dark fs-5">
+            View All <i class="ri-arrow-right-line"></i>
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3" *ngFor="let product of products  | slice:0:4">
+
+            <app-product-card [product]="product">
+            </app-product-card>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="fw-bold mb-1">New Arrivals</h2>
+            <p class="text-secondary mb-0">Just landed</p>
+        </div>
+
+        <a href="#" class="text-decoration-none text-dark fs-5">
+            View All <i class="ri-arrow-right-line"></i>
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3" *ngFor="let product of products  | slice:0:4">
+
+            <app-product-card [product]="product">
+            </app-product-card>
+
+        </div>
+
+    </div>
+
+</div>

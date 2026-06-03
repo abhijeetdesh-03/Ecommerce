@@ -1,0 +1,112 @@
+.footer {
+    background: #f8fafc;
+}
+
+.logo-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #020617;
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.footer-desc {
+    max-width: 420px;
+    color: #64748b;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+
+    a {
+        color: #111827;
+        font-size: 1.6rem;
+        transition: 0.3s;
+    }
+
+    a:hover {
+        color: #2563eb;
+    }
+}
+
+.footer h5 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+        margin-bottom: 1rem;
+    }
+
+    a {
+        text-decoration: none;
+        color: #64748b;
+        font-size: 1rem;
+        transition: .3s;
+    }
+
+    a:hover {
+        color: #2563eb;
+    }
+}
+
+.footer-divider {
+    border-color: #e5e7eb;
+}
+
+.copyright {
+    color: #64748b;
+}
+
+.payment-icons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    i {
+        font-size: 3rem;
+    }
+
+    .ri-mastercard-fill {
+        color: #ea4335;
+    }
+
+    .ri-visa-line {
+        color: #1a1f71;
+    }
+
+    .ri-paypal-fill {
+        color: #0070ba;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .footer {
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .payment-icons {
+        justify-content: center;
+    }
+}

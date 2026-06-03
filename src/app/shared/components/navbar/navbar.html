@@ -1,0 +1,78 @@
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container-fluid px-5">
+
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2 m-0" routerLink="/">
+            <div class="logo-box">L</div>
+            <span class="brand-name">LUXE</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <ul class="navbar-nav flex-row gap-4 ms-4">
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">All Products</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/electronics" routerLinkActive="active">Electronics</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/fashion" routerLinkActive="active">Fashion</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/beauty" routerLinkActive="active">Beauty</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+            </li>
+        </ul>
+
+        <!-- Search -->
+        <div class="search-wrapper mx-auto">
+            <i class="ri-search-line cursor-pointer" (click)="submitSearch(searchBox.value)"></i>
+            <input #searchBox type="text" class="form-control border-0 shadow-none" placeholder="Search products..." (keyup.enter)="submitSearch(searchBox.value)">
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex align-items-center justify-content-center gap-4">
+
+            <button class="icon-btn" (click)="toggleTheme()" title="Toggle Theme">
+                <i [class]="isDarkMode() ? 'ri-sun-line' : 'ri-moon-line'"></i>
+            </button>
+
+            <button class="icon-btn position-relative" (click)="onFavoriteClick()">
+                <i class="ri-heart-line" [class.text-danger]="isLoggedIn()"></i>
+                <span class="count-badge" *ngIf="favoritesCount() > 0">{{ favoritesCount() }}</span>
+            </button>
+
+            <button class="icon-btn position-relative" (click)="onCartClick()">
+                <i class="ri-shopping-cart-line" [class.text-primary]="isLoggedIn()"></i>
+                <span class="count-badge" *ngIf="cartCount() > 0">{{ cartCount() }}</span>
+            </button>
+
+            <div class="position-relative">
+                <button class="icon-btn" (click)="onUserClick()">
+                    <i class="ri-user-line" [class.text-success]="isLoggedIn()"></i>
+                </button>
+
+                <!-- Profile Dropdown -->
+                <div class="user-dropdown border-0 shadow p-3" *ngIf="showUserDropdown && isLoggedIn()">
+                    <div class="user-info pb-2 mb-2 border-bottom">
+                        <div class="fw-bold text-dark text-truncate">{{ currentUser()?.name }}</div>
+                        <div class="text-secondary text-truncate" style="font-size: 0.75rem;">{{ currentUser()?.email }}</div>
+                    </div>
+                    <button class="dropdown-btn w-100 text-start py-2 px-2 border-0 bg-transparent rounded" routerLink="/favorites" (click)="showUserDropdown = false">
+                        <i class="ri-heart-line me-2"></i> Favorites
+                    </button>
+                    <button class="dropdown-btn w-100 text-start py-2 px-2 border-0 bg-transparent rounded" routerLink="/cart" (click)="showUserDropdown = false">
+                        <i class="ri-shopping-cart-line me-2"></i> Cart
+                    </button>
+                    <button class="dropdown-btn w-100 text-start py-2 px-2 border-0 bg-transparent text-danger rounded mt-2" (click)="logout()">
+                        <i class="ri-logout-box-r-line me-2"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</nav>
